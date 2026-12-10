@@ -263,7 +263,9 @@ ToolOnModule(WasmEdge::VM::VM &VM, const std::string &FuncName,
     }
     // TODO: FuncRef and ExternRef
     default:
-      break;
+      spdlog::error("Unsupported parameter type `{}` for parameter {}"sv,
+                    FuncType.getParamTypes()[I], I + 1);
+      return EXIT_FAILURE;
     }
   }
   if (!parseExtraArgs(Opt.Args.value(), FuncType.getParamTypes().size(),
